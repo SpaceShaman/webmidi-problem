@@ -6,19 +6,21 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 `;
 
 function enableWebMidi() {
+  console.log("Enabling WebMidi...");
   WebMidi.enable()
     .then(() => onEnableWebMidi())
-    .catch((err) => alert(err));
+    .catch((err) => {
+      console.error("Enable failed:", err);
+    });
 }
 
 function onEnableWebMidi() {
   console.log("Web MIDI enabled!");
-  // Inputs
+
   WebMidi.inputs.forEach((input) =>
     console.log(input.manufacturer, input.name),
   );
 
-  // Outputs
   WebMidi.outputs.forEach((output) =>
     console.log(output.manufacturer, output.name),
   );
